@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Svensk Styrkelyft · Tävlingsgrafik 0.6</title>
+  <link rel="icon" href="assets/ssf-emblem-transparent.png" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css"><link rel="stylesheet" href="css/kontroll.css">
+  <style>body{background:#c62828!important}</style>
+  <script src="js/engine.js" defer></script>
+  <script src="js/vendor/mqtt.min.js" defer></script>
+  <script src="js/pll.js" defer></script>
+  <script src="js/kontroll.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><img src="assets/ssf-emblem-transparent.png" alt="Svensk Styrkelyft"><div><div class="brand-name">SVENSK STYRKELYFT</div><div class="brand-sub">Tävlingsgrafik <span>0.6</span></div></div></div>
+    <div class="source-picker">
+      <div class="source-fields">
+        <label for="instanceSelect">Instans<select id="instanceSelect"><option value="test" title="https://se.test.powerliftinglive.com">Test</option><option value="prod" title="https://se.powerliftinglive.com">Produktion</option></select></label>
+        <label for="competitionSelect">Tävling<select id="competitionSelect"><option value="demo">Exempeldata (demo)</option></select></label>
+      </div>
+      <div class="head-status"><span id="sourceDot" class="demo-dot"></span> <span id="sourceStatus">Exempeldata</span> <span class="divider">/</span> <span id="platformLabel">Plattform A</span></div>
+    </div>
+  </header>
+  <main>
+    <div class="intro"><div><h1>Välj vy och prova grafiken</h1><p id="introText">Tre vyer för streamen. En för hallen. Samma tävlingsinformation.</p></div><a class="help-link" href="#om-versionen">Om testversionen ↓</a></div>
+    <nav class="view-tabs" aria-label="Välj grafikvy">
+      <button type="button" data-view="lower" aria-pressed="true"><span>01</span> Lyftargrafik</button>
+      <button type="button" data-view="results" aria-pressed="false"><span>02</span> Resultat</button>
+      <button type="button" data-view="split" aria-pressed="false"><span>03</span> Resultat + bild</button>
+      <button type="button" data-view="hall" aria-pressed="false"><span>04</span> Hallvy</button>
+    </nav>
+    <section class="preview-card" aria-label="Förhandsvisning">
+      <div class="preview-top"><div><strong id="viewTitle">Lyftargrafik</strong><span class="preview-meta">16:9 · 1920 × 1080</span></div><div class="preview-actions"><button type="button" class="quiet" id="fullscreen">Helskärm</button><button type="button" class="outline" id="openOutput">Öppna visningsfönster ↗</button></div></div>
+      <div class="preview-frame"><iframe id="preview" title="Förhandsvisning av tävlingsgrafik" allow="fullscreen"></iframe></div>
+      <p id="viewDescription" class="preview-caption">Namnlist för kamerabilden. I visningsfönstret är området runt grafiken genomskinligt.</p>
+    </section>
+    <section class="workbench">
+      <div class="test-panel">
+        <div class="panel-heading"><h2 id="testHeading">Prova ett lyft</h2><span id="testEyebrow" class="eyebrow">DEMONSTRATION</span></div>
+        <div class="active-lifter"><div><strong id="activeName">Laddar testdata…</strong><span id="activeDetail"></span></div><span id="controlClock" aria-label="Återstående tid">1:00</span></div>
+        <div class="buttons clock-buttons demo-only"><button type="button" id="clockToggle" class="outline">Starta klockan</button><button type="button" id="clockReset" class="quiet">Återställ till 1:00</button></div>
+        <div class="buttons decisions demo-only"><button type="button" id="good" class="decision good"><span class="white-light"></span>Godkänt lyft</button><button type="button" id="bad" class="decision bad"><span class="red-light"></span>Underkänt lyft</button><button type="button" id="next" class="primary">Nästa lyftare →</button></div>
+        <p id="testStatus" class="status" role="status" aria-live="polite">Starta klockan och prova ett domslut. Gå sedan vidare till nästa lyftare.</p>
+      </div>
+      <div class="settings-panel">
+        <div class="panel-heading"><h2>Visningsinställningar</h2><span class="eyebrow">DETALJER KAN ÄNDRAS</span></div>
+        <label for="disciplineSelect">Visa tävlingsmoment</label>
+        <select id="disciplineSelect"><option value="squat">Knäböj</option><option value="bench">Bänkpress</option><option value="deadlift" selected>Marklyft</option></select>
+        <p id="disciplineHelp" class="field-help">Byter demonstrationsmoment och återställer provlyften. Resultatkolumnerna ändras automatiskt.</p>
+        <label class="record-option demo-only"><input type="checkbox" id="recordAttempt"> Visa svenskt rekordförsök (testmarkering)</label>
+        <label for="competitionTitle">Tävlingsrubrik</label>
+        <input id="competitionTitle" type="text" maxlength="65" value="SM KLASSISK STYRKELYFT" autocomplete="off">
+        <p class="field-help">Rubriken uppdateras i alla öppna vyer från den här kontrollpanelen.</p>
+        <div class="legend" aria-label="Försöksstatus"><span><i class="attempt good">215</i>Godkänt</span><span><i class="attempt bad">215</i>Underkänt</span><span><i class="attempt pending">225</i>Kommande</span><span><i class="attempt current">215</i>Aktuellt</span></div>
+        <div class="settings-bottom"><button type="button" id="reset" class="quiet demo-only">Återställ hela demon</button><button type="button" id="otherPlatform" class="text-button">Öppna separat demo B ↗</button></div>
+      </div>
+    </section>
+    <details id="om-versionen" class="about"><summary>Om version 0.6 och vad som återstår</summary><div><p><strong>Välj Exempeldata för ett design- och funktionstest med påhittade tävlingsuppgifter.</strong> Prova vyerna, klockan och domarljusen. Knapparna simulerar uppdateringar.</p><p><strong>Välj en tävling uppe till höger för att visa live-data från PLL.</strong> Listan hämtas från vald instans (Test eller Produktion) och innehåller tävlingar med invägning från en vecka bakåt till åtta veckor framåt. Lyftare, försök, placeringar, prognos, klocka och domarljus kommer då från PLL och uppdateras direkt när sekretariatet registrerar något. Resultattavlan visar klassen för aktuell lyftare.</p><p>Originalemblemet, profilfärgerna och typsnitten Maven Pro och DM Sans ingår. Den stående kameraytan i ”Resultat + bild” följer ert valda förslag. Ingen kamera eller riktig sändning visas.</p><p>Öppna visningsfönster från den här sidan för att se samma data i flera vyer. Håll kontrollpanelen öppen. Separata tävlingar kan använda var sin kontrollpanel. OBS och Staylive tar ännu inte emot dessa uppdateringar.</p><p>Avsedd för aktuella webbläsare på Mac och Windows. Praktiska tester på era Mac- och Windows-datorer och i er produktionsutrustning återstår.</p></div></details>
+    <footer><span>Svensk Styrkelyft · Prototyp 0.6</span><span id="footerSource">Lokala exempeldata · Ingen anslutning till PLL</span></footer>
+  </main>
+  <noscript><p>Aktivera JavaScript i webbläsaren för att använda prototypen.</p></noscript>
+</body>
+</html>
