@@ -6,8 +6,8 @@ KOM IGÅNG
    Mac: dubbelklicka på ZIP-filen.
    Windows: högerklicka på ZIP-filen och välj Extrahera alla.
 2. Öppna mappen ssf-grafik-0.6.
-3. Dubbelklicka på STARTA-SSF.html. Sidan öppnas i din webbläsare.
-   Behåll alla övriga filer och mappen assets på sina platser.
+3. Dubbelklicka på index.html. Sidan öppnas i din webbläsare.
+   Behåll mapparna css, js, assets och docs på sina platser.
 
 Demon använder bara lokala filer. Ingen installation, inloggning eller
 internetanslutning behövs. Öppna inte startfilen inne i en ouppackad ZIP.
@@ -80,7 +80,7 @@ av fönstersynkronisering, typsnitt och layout återstår på era datorer.
 
 OM NÅGOT INTE VISAS
 - Kontrollera att hela ZIP-filen är uppackad och att alla filer finns kvar.
-- Öppna STARTA-SSF.html, inte visning.html, för att styra demonstrationen.
+- Öppna index.html, inte visning.html, för att styra demonstrationen.
 - Om ett visningsfönster blockeras: tillåt popupfönstret och prova igen.
 - Om grafiken fryser: gå tillbaka till den öppna kontrollpanelen.
   Öppna ett nytt visningsfönster om kontrollpanelen har stängts.
@@ -92,9 +92,9 @@ En separat OBS-process får inte dessa demouppdateringar automatiskt.
 PLL-anslutning och produktionstest behövs före skarp användning.
 
 KÄLLKOD OCH TILLGÅNGAR
-Se TEKNISK-OVERSIKT.txt för filernas uppgifter.
+Se docs/TEKNISK-OVERSIKT.txt för filernas uppgifter.
 SSF:s originalemblem tillhör sin rättighetshavare. Typsnitten har egna
-SIL Open Font License-villkor i assets. Inga avgifter eller tjänsteavtal
+SIL Open Font License-villkor i assets/fonts. Inga avgifter eller tjänsteavtal
 för PLL, hosting eller sändning fastställs genom denna prototyp.
 
 NYTT I VERSION 0.6

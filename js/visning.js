@@ -46,7 +46,7 @@
       stamp = '';
       render();
     } else if (msg.type === 'SSF/CLOSED') {
-      disconnected('Kontrollpanelen är stängd. Öppna STARTA-SSF.html och ett nytt visningsfönster.');
+      disconnected('Kontrollpanelen är stängd. Öppna index.html och ett nytt visningsfönster.');
     }
   });
   function ready() {
@@ -58,11 +58,11 @@
   ready();
   setTimeout(ready,250);
   setTimeout(ready,900);
-  if (!owner) disconnected('Statisk exempelvisning. Öppna STARTA-SSF.html för att styra demon.');
+  if (!owner) disconnected('Statisk exempelvisning. Öppna index.html för att styra demon.');
   setInterval(() => {
     if (owner && hasReceived && Date.now()-lastReceived > 4000) ready();
     if (owner && hasReceived && Date.now()-lastReceived > 6500) disconnected('Kontakten med kontrollpanelen har pausats. Exempelvisningen är fryst.');
-    if (owner && !hasReceived && Date.now()-lastReceived > 4000) disconnected('Öppna visningsfönstret från STARTA-SSF.html för att styra demon.');
+    if (owner && !hasReceived && Date.now()-lastReceived > 4000) disconnected('Öppna visningsfönstret från index.html för att styra demon.');
     render();
   },180);
 }());
