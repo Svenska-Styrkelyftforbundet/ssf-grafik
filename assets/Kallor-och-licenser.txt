@@ -1,0 +1,20 @@
+SSF GRAFIK 0.2 - ORIGINAL OCH TYPSNITT
+
+ssf-emblem.svg
+Källa: användarens originalfil ”SSF - Badge BG - SE - Color 1.svg”.
+Kopierad oförändrad. SHA-256: e76f305a028c60aa830c3e772b2b5e34fa3ddcde6f276025fe9b5ed3f37fbd07
+Logotypen tillhör Svenska Styrkelyftförbundet.
+
+Maven Pro
+Original: https://github.com/google/fonts/blob/main/ofl/mavenpro/MavenPro%5Bwght%5D.ttf
+Licens: SIL Open Font License 1.1, se MavenPro-OFL.txt.
+Variabel vikt: 400–900.
+
+DM Sans
+Original: https://github.com/google/fonts/blob/main/ofl/dmsans/DMSans%5Bopsz%2Cwght%5D.ttf
+Licens: SIL Open Font License 1.1, se DM-Sans-OFL.txt.
+Variabel vikt: 100–1000. Optisk storlek: 9–40.
+
+TTF-originalen har hämtats från Google Fonts officiella repository.
+Hela teckenuppsättningen ingår. Typsnitten används lokalt;
+ingen internetanslutning behövs för visningen.

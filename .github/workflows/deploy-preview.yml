@@ -1,0 +1,71 @@
+name: Deploy PR and branch previews
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  push:
+    branches-ignore: [main, gh-pages]
+
+concurrency:
+  group: pages-preview-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p site
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'site' \
+            --exclude 'README.md' \
+            ./ site/
+
+      - name: Deploy PR preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: site
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto
+
+  preview-branch:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p site
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'site' \
+            --exclude 'README.md' \
+            ./ site/
+          # Sanitize branch name for URL path
+          BRANCH_SLUG=$(echo "${GITHUB_REF_NAME}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+          echo "BRANCH_SLUG=${BRANCH_SLUG}" >> "$GITHUB_ENV"
+          echo "Preview path: preview/${BRANCH_SLUG}/"
+
+      - name: Deploy branch preview
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: site
+          branch: gh-pages
+          target-folder: preview/${{ env.BRANCH_SLUG }}
+          clean: true
+          force: false

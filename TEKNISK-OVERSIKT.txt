@@ -1,0 +1,94 @@
+SSF TÄVLINGSGRAFIK 0.6 - ÖVERSIKT FÖR FORTSATT UTVECKLING
+
+STARTA-SSF.html    Kontrollpanel och ingång för användaren.
+kontroll.css      Kontrollpanelens formgivning och responsiva layout.
+kontroll.js       Demoåtgärder och distribution till öppnade visningar.
+visning.html      Ren grafikvisning, använd också i inbäddad förhandsvisning.
+visning.js        Tar emot tillstånd och skalar en 1920 x 1080-yta.
+graphics.js       De fyra grafiklayouterna.
+graphics.css      Grafikens gemensamma design.
+fonts.css         Lokalt inbäddade originaltypsnitt som data-URI.
+engine.js         Isolerad demodata och simulerade händelser.
+shared.js         Presentationsmodell mellan demodata/live-data och grafik.
+pll.js            Koppling till Powerlifting Live: tävlingslista, JSON-flöden, MQTT.
+mqtt.min.js       MQTT-klient för webbläsare (samma version som PLL använder).
+assets/          Oförändrat SVG-emblem, typsnitt och fontlicenser.
+
+PLL-KOPPLING
+Instans och tävling väljs uppe till höger i kontrollpanelen.
+  Test        https://se.test.powerliftinglive.com
+  Produktion  https://se.powerliftinglive.com
+Tävlingslista: GET /api_competitions.php (invägning från en vecka bakåt
+till åtta veckor framåt). Startvärden och återanslutning:
+GET /feed.php?key=competition/{id}/{flöde}. Därefter MQTT över WebSocket
+wss://{host}/ws med ämnena competition/{id}/scoresheet/current,
+next_lifters, clock och referee/decision.
+Lyftaren först i next_lifters är aktuell lyftare. Resultattavlan visar
+hela aktuella gruppen i PLL:s ordning. Rubriken visar klassen om alla
+lyftare i gruppen tävlar i samma klass, annars gruppens namn. Placering
+räknas per klass, så en blandad grupp kan ha flera ettor.
+Tavlan visar alltid knäböj, bänk och mark i den ordningen. Aktuell delgren
+markeras och visar de tre försöken, övriga visar bästa godkända lyft.
+Placering, prognos (prog_total/prog_place) och
+placering vid godkänt (predict_place) kommer från PLL. Domslut visas i 8
+sekunder, samma tid som PLL:s egna skärmar.
+Flödena kräver att PLL skickar Access-Control-Allow-Origin, annars stoppar
+webbläsaren anropen från en lokal fil.
+Senaste val sparas per plattform i webbläsaren och skrivs in i adressen,
+t.ex. STARTA-SSF.html?instans=prod&tavling=123, så att en omladdning eller
+ett bokmärke öppnar samma tävling. Adressen går före det sparade valet.
+Adressen sparar också vald flik (vy=results|split|hall), demomoment
+(moment=squat|bench) och egen rubrik (titel=...). Standardvärden utelämnas.
+
+DRIFT I DENNA VERSION
+Inga externa nätanrop, byggverktyg, paketinstallationer eller servrar.
+Vanliga script- och CSS-filer används för att kunna öppna från file://.
+Varje kontrollpanel får ett eget slumpmässigt sessions-ID. Dess iframe
+och öppnade visningsfönster får kopior av tillstånd via postMessage.
+Mottagaren kontrollerar avsändarfönster och sessions-ID. Måloriginen '*'
+behövs för lokala filer med opak origin; ingen global lyssnarkanal används.
+
+KLOCKA
+Kontrollpanelen lagrar en sluttid. Visningarna räknar återstående tid
+från sluttiden utan att skriva tillbaka eller driva egna tävlingsklockor.
+Typsnitten är inbäddade i fonts.css för att minska skillnader i hur
+webbläsare behandlar lokala fontfiler.
+
+Paus och domslut lagrar kvarvarande tid. Kontrollpanelen skickar en
+lägesbild var 1,2 sekund och direkt efter en ändring. Om kontakten saknas
+i drygt sex sekunder visas en tydlig pausnotis och klockbilden fryses.
+
+RESULTAT OCH PROGNOS
+Demoresultaten summerar bästa godkända lyft per gren. Prognosen använder
+nästa planerade marklyft. Placering sorteras för demonstration efter
+total, kroppsvikt och lottnummer. Detta ska inte användas som officiell
+regelimplementation. PLL ska senare vara källa för officiella värden.
+Ett domslut ändrar ett försök en gång. Nästa lyft är en separat åtgärd.
+
+GRAFIK
+Aurora Blue #03326B, Sky Blue #004289, Royal Yellow #FFD100.
+Maven Pro används för rubriker och DM Sans för övrig text.
+Rött används som funktionsfärg för underkända lyft.
+Alla visningar skalas proportionellt från 1920 x 1080.
+Lyftargrafiken har transparent omgivning i ren visning. Den stående
+kameraytan i kombinationsvyn är också transparent där. Förhandsvisningen
+lägger på en demonstrationsbakgrund för att förklara kamerans placering.
+
+NÄSTA INTEGRATIONSSTEG
+1. Läs PLL:s kompletterande JSON- och anslutningsdokumentation.
+2. Klargör åtkomst, testtävling, villkor och separata tävlings-ID.
+3. Inför en adapter som översätter PLL:s data till presentationsmodellen.
+4. Följ PLL:s upplägg: HTTP vid initiering/återhämtning, därefter deras
+   dokumenterade strömmande kanal. Den bifogade helper-dokumentationen
+   nämner MQTT; exakt transport och meddelandeformat ska verifieras.
+5. Kontrollera återanslutning, datans ålder, gruppbyten och domarsignaler.
+6. Använd officiella PLL-resultat; ersätt demoberäkningar och testknappar.
+7. Välj och testa distributionssätt för OBS/annan bildmixer och hallskärm.
+
+Inga endpoints, behörigheter eller produktionslösenord har gissats eller
+lagts in. Ingen PLL-anslutning eller funktion i skarp sändning är verifierad.
+
+VERSION 0.8 – FÖRTYDLIGANDE
+Placering vid godkänt visar nuvarande placering och möjlig placering om det omedelbart förestående försöket godkänns. Prognos är separat och använder bästa godkända resultat plus högsta ännu anmälda framtida försök i respektive delgren. Beräkningarna i paketet är fortfarande en förenklad demo. Ingen livekoppling till PLL ingår, och ändringar av anmälda vikter kräver ett framtida PLL-flöde. Officiell ranking och särskiljning ska hämtas/verifieras mot PLL och gällande regler.
+
+Version 0.9: FÖRSÖK-raden återställd synligt i lyftargrafikens övre högra del. Hallvyn oförändrad från 0.8.
