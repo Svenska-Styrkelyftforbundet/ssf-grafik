@@ -1,18 +1,20 @@
 SSF TÄVLINGSGRAFIK 0.6 - ÖVERSIKT FÖR FORTSATT UTVECKLING
 
-STARTA-SSF.html    Kontrollpanel och ingång för användaren.
-kontroll.css      Kontrollpanelens formgivning och responsiva layout.
-kontroll.js       Demoåtgärder och distribution till öppnade visningar.
-visning.html      Ren grafikvisning, använd också i inbäddad förhandsvisning.
-visning.js        Tar emot tillstånd och skalar en 1920 x 1080-yta.
-graphics.js       De fyra grafiklayouterna.
-graphics.css      Grafikens gemensamma design.
-fonts.css         Lokalt inbäddade originaltypsnitt som data-URI.
-engine.js         Isolerad demodata och simulerade händelser.
-shared.js         Presentationsmodell mellan demodata/live-data och grafik.
-pll.js            Koppling till Powerlifting Live: tävlingslista, JSON-flöden, MQTT.
-mqtt.min.js       MQTT-klient för webbläsare (samma version som PLL använder).
-assets/          Oförändrat SVG-emblem, typsnitt och fontlicenser.
+index.html            Kontrollpanel och ingång för användaren.
+visning.html          Ren grafikvisning, använd också i inbäddad förhandsvisning.
+css/fonts.css         Lokalt inbäddade originaltypsnitt som data-URI.
+css/kontroll.css      Kontrollpanelens formgivning och responsiva layout.
+css/graphics.css      Grafikens gemensamma design.
+js/kontroll.js        Demoåtgärder och distribution till öppnade visningar.
+js/visning.js         Tar emot tillstånd och skalar en 1920 x 1080-yta.
+js/graphics.js        De fyra grafiklayouterna.
+js/engine.js          Isolerad demodata och simulerade händelser.
+js/shared.js          Presentationsmodell mellan demodata/live-data och grafik.
+js/pll.js             Koppling till Powerlifting Live: tävlingslista, JSON-flöden, MQTT.
+js/vendor/mqtt.min.js MQTT-klient för webbläsare (samma version som PLL använder).
+assets/               Emblem (SVG/PNG).
+assets/fonts/         TTF-original och fontlicenser.
+docs/                 Användar- och teknisk dokumentation.
 
 PLL-KOPPLING
 Instans och tävling väljs uppe till höger i kontrollpanelen.
@@ -35,7 +37,7 @@ sekunder, samma tid som PLL:s egna skärmar.
 Flödena kräver att PLL skickar Access-Control-Allow-Origin, annars stoppar
 webbläsaren anropen från en lokal fil.
 Senaste val sparas per plattform i webbläsaren och skrivs in i adressen,
-t.ex. STARTA-SSF.html?instans=prod&tavling=123, så att en omladdning eller
+t.ex. index.html?instans=prod&tavling=123, så att en omladdning eller
 ett bokmärke öppnar samma tävling. Adressen går före det sparade valet.
 Adressen sparar också vald flik (vy=results|split|hall), demomoment
 (moment=squat|bench) och egen rubrik (titel=...). Standardvärden utelämnas.
@@ -51,7 +53,7 @@ behövs för lokala filer med opak origin; ingen global lyssnarkanal används.
 KLOCKA
 Kontrollpanelen lagrar en sluttid. Visningarna räknar återstående tid
 från sluttiden utan att skriva tillbaka eller driva egna tävlingsklockor.
-Typsnitten är inbäddade i fonts.css för att minska skillnader i hur
+Typsnitten är inbäddade i css/fonts.css för att minska skillnader i hur
 webbläsare behandlar lokala fontfiler.
 
 Paus och domslut lagrar kvarvarande tid. Kontrollpanelen skickar en

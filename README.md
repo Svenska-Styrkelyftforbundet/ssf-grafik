@@ -12,6 +12,19 @@ Svensk Styrkelyft – tävlingsgrafik (prototyp).
 
 Öppna [index.html](index.html) lokalt eller använd den publicerade Pages-sidan.
 
+## Struktur
+
+```
+index.html          Kontrollpanel (start)
+visning.html        Ren grafikvisning / förhandsvisning
+css/                Stilmallar (kontroll, grafik, typsnitt)
+js/                 Applikationskod
+js/vendor/          Tredjepartsbibliotek (mqtt)
+assets/             Emblem
+assets/fonts/       TTF-original och fontlicenser
+docs/               LAS-MIG och teknisk översikt
+```
+
 ## Deployment
 
 GitHub Actions publicerar automatiskt till GitHub Pages (`gh-pages`-branchen):

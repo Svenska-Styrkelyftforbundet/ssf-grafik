@@ -318,7 +318,7 @@
   });
   const otherPlatform = platform === 'A' ? 'B' : 'A';
   $('otherPlatform').addEventListener('click',() => {
-    const url = new URL('STARTA-SSF.html',location.href);
+    const url = new URL('index.html',location.href);
     url.searchParams.set('plattform',otherPlatform);
     window.open(url.href,'_blank','noopener');
   });
