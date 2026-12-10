@@ -94,3 +94,15 @@ VERSION 0.8 – FÖRTYDLIGANDE
 Placering vid godkänt visar nuvarande placering och möjlig placering om det omedelbart förestående försöket godkänns. Prognos är separat och använder bästa godkända resultat plus högsta ännu anmälda framtida försök i respektive delgren. Beräkningarna i paketet är fortfarande en förenklad demo. Ingen livekoppling till PLL ingår, och ändringar av anmälda vikter kräver ett framtida PLL-flöde. Officiell ranking och särskiljning ska hämtas/verifieras mot PLL och gällande regler.
 
 Version 0.9: FÖRSÖK-raden återställd synligt i lyftargrafikens övre högra del. Hallvyn oförändrad från 0.8.
+
+
+VERSION 1.0 – DIREKTA LIVE-ADRESSER FÖR STREAMING
+Visningens URL för livegrafik identifierar nu PLL-instans och tävling:
+visning.html?instans=prod&tavling=123&vy=lower
+Tillåtna instanser är test och prod. Tävlings-ID är numeriskt.
+Varje visningsfönster ansluter direkt till samma PLL-flöden via MQTT
+över WebSocket och hämtar startvärden från feed.php. Adressen är därmed
+oberoende av kontrollpanelens sessions-ID och kan återanvändas i OBS
+eller annan streamingprogramvara. Kontrollpanelens förhandsvisning och
+knappen Öppna visningsfönster använder samma fristående adress i live-läge.
+Demo-visningar fortsätter att använda sessions-ID och postMessage.
