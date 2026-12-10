@@ -42,7 +42,17 @@
   function viewURL(view, preview) {
     const url = new URL('visning.html',location.href);
     url.searchParams.set('vy',view);
-    url.searchParams.set('session',token);
+    if (isLive()) {
+      // Livevisningar ansluter själva med en beständig tävlingsadress,
+      // oberoende av kontrollpanelens sessions-ID.
+      url.searchParams.delete('session');
+      url.searchParams.set('instans',source.instance);
+      url.searchParams.set('tavling',String(source.competitionId));
+    } else {
+      url.searchParams.delete('instans');
+      url.searchParams.delete('tavling');
+      url.searchParams.set('session',token);
+    }
     if (preview) url.searchParams.set('preview','1');
     return url.href;
   }
