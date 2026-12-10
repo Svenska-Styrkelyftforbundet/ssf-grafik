@@ -3,7 +3,7 @@
   const p = new URLSearchParams(location.search);
   const token = p.get('session') || '';
   const directInstance = p.get('instans') || '';
-  const directCompetitionId = /^\\d+$/.test(p.get('tavling') || '') ? Number(p.get('tavling')) : null;
+  const directCompetitionId = /^\d+$/.test(p.get('tavling') || '') ? Number(p.get('tavling')) : null;
   const directLive = Boolean(directCompetitionId && window.SSFPLL && window.SSFPLL.INSTANCES[directInstance]);
   const preview = p.get('preview') === '1';
   const views = ['lower','results','split','hall'];
