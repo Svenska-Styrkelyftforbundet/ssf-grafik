@@ -113,6 +113,16 @@
       '<div class="hall-timing"><div><span class="minor-label">TID KVAR</span><strong class="clock-value' + (vm.clockSeconds<=10&&vm.clockSeconds>0?' urgent-clock':'') + '">' + label(vm.clockText,'–') + '</strong></div><div class="hall-referees"><span class="minor-label">DOMARLJUS</span>' + refereeLights(vm.referee,false) + '</div></div>' +
       '<div class="hall-next"><span class="minor-label">NÄSTA LYFTARE</span><strong>' + (next?label(next.name,'–'):'–') + '</strong><span>' + (next?label(next.team,'')+' · '+number(next.weight)+' kg':(vm.demo === false ? 'Ingen ytterligare lyftare' : 'Ingen ytterligare lyftare i demon')) + '</span></div></section>';
   }
+  function fitLowerName(container) {
+    var element = container.querySelector('.lower-name');
+    if (!element) return;
+    var fontSize = parseFloat(window.getComputedStyle(element).fontSize) || 49;
+    var minFontSize = 24;
+    while (fontSize > minFontSize && element.scrollWidth > element.clientWidth + 1) {
+      fontSize -= 1;
+      element.style.fontSize = fontSize + 'px';
+    }
+  }
   function render(container, vm, view, options) {
     if (!container) return;
     vm = vm || {};
@@ -129,6 +139,7 @@
       if (view === 'split') content += '<div class="camera-space' + (preview ? ' camera-preview' : '') + '" aria-label="Yta för kamerabild">' + (preview ? '<span>LIVEBILD</span><small>Kameran läggs bakom grafiken</small>' : '') + '</div>';
     }
     container.innerHTML = '<div class="ssf-scene view-' + view + (preview ? ' is-preview' : ' is-output') + '">' + content + (vm.demo === false ? '' : '<span class="ssf-demo-tag">EXEMPELDATA · PROTOTYP 0.7</span>') + '</div>';
+    if (view === 'lower') fitLowerName(container);
     if (view === 'lower' && vm.current && number(vm.current.weight).length > 4) {
       var weightNumber = container.querySelector('.weight-line > strong');
       if (weightNumber) weightNumber.classList.add('long-weight');
